@@ -7,11 +7,9 @@ WORKDIR /app
 # exposing all our Node.js binaries
 ENV PATH=/app/node_modules/.bin:$PATH
 
-# Copy package.json
-COPY package.json /app/package.json
-
-# npm install
-RUN npm install
+# Use the dependency tree verified before publishing.
+COPY package.json package-lock.json /app/
+RUN npm ci
 
 # add app
 COPY . /app
